@@ -48,7 +48,12 @@ class WifiPasswordsCliTests(unittest.TestCase):
         self.assertFalse(profiles[1]["active"])
 
     def test_set_wifi_password_uses_stdin_never_argv(self) -> None:
-        completed = subprocess.CompletedProcess(args=[], returncode=0, stdout="saved", stderr="")
+        completed = subprocess.CompletedProcess(
+            args=[],
+            returncode=0,
+            stdout=f"Connection 'HomeWifi' ({SAMPLE_UUID}) successfully updated.\n",
+            stderr="",
+        )
         with mock.patch.object(cli.subprocess, "run", return_value=completed) as m_run:
             ok, msg = cli.set_wifi_password(SAMPLE_UUID, "my-secret-passphrase", reconnect=False)
             self.assertTrue(ok)
@@ -56,8 +61,36 @@ class WifiPasswordsCliTests(unittest.TestCase):
             args, kwargs = m_run.call_args
             cmd = args[0]
             self.assertEqual(cmd, ["nmcli", "connection", "edit", "uuid", SAMPLE_UUID])
+            self.assertEqual(kwargs["env"]["LC_ALL"], "C")
             self.assertNotIn("my-secret-passphrase", " ".join(cmd))
             self.assertIn("set 802-11-wireless-security.psk my-secret-passphrase\nsave\nquit\n", kwargs["input"])
+
+    def test_set_wifi_password_fails_when_editor_reports_save_error_with_zero_exit(self) -> None:
+        failed_save = subprocess.CompletedProcess(
+            args=[],
+            returncode=0,
+            stdout="Error: Failed to update connection 'HomeWifi': Not authorized to modify connection.\n",
+            stderr="",
+        )
+        with mock.patch.object(cli.subprocess, "run", return_value=failed_save) as m_run:
+            ok, msg = cli.set_wifi_password(SAMPLE_UUID, "my-secret-passphrase", reconnect=True)
+            self.assertFalse(ok)
+            self.assertIn("Not authorized", msg)
+            self.assertNotIn("my-secret-passphrase", msg)
+            self.assertEqual(m_run.call_count, 1, "must not attempt reconnect when save failed")
+
+    def test_set_wifi_password_fails_when_save_confirmation_missing(self) -> None:
+        ambiguous = subprocess.CompletedProcess(
+            args=[],
+            returncode=0,
+            stdout="nmcli> \n",
+            stderr="",
+        )
+        with mock.patch.object(cli.subprocess, "run", return_value=ambiguous) as m_run:
+            ok, msg = cli.set_wifi_password(SAMPLE_UUID, "my-secret-passphrase", reconnect=True)
+            self.assertFalse(ok)
+            self.assertIn("did not confirm", msg.lower())
+            self.assertEqual(m_run.call_count, 1, "must not attempt reconnect without explicit save confirmation")
 
 
 if __name__ == "__main__":
