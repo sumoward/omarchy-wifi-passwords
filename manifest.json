@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "sumoward.wifi-passwords",
+  "name": "Wi-Fi Passwords",
+  "version": "1.0.0",
+  "author": "sumoward",
+  "description": "Edit saved Wi-Fi passwords on known NetworkManager profiles without forgetting and rejoining the network.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "WifiPasswords.qml"
+  },
+  "barWidget": {
+    "displayName": "Wi-Fi Passwords",
+    "category": "Network",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
