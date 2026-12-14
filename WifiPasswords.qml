@@ -208,10 +208,10 @@ BarWidget {
 
     Rectangle {
       anchors.fill: parent
-      radius: Commons.Theme.radius
-      color: Commons.Color.surface
+      radius: Commons.Style.cornerRadius
+      color: Commons.Color.popups.background
       border.width: 1
-      border.color: Commons.Color.border
+      border.color: Commons.Style.normalBorderColor
 
       ColumnLayout {
         id: panelContent
@@ -226,8 +226,8 @@ BarWidget {
           Text {
             text: "Saved Wi-Fi Passwords"
             color: Commons.Color.foreground
-            font.family: Commons.Theme.fontFamily
-            font.pixelSize: Commons.Theme.fontSize + 2
+            font.family: Commons.Style.fontFamily
+            font.pixelSize: Commons.Style.fontBaseSize + 2
             font.bold: true
             Layout.fillWidth: true
           }
@@ -236,15 +236,15 @@ BarWidget {
             implicitWidth: 68
             implicitHeight: 26
             radius: 6
-            color: Commons.Color.surfaceVariant
+            color: Commons.Color.popups.background
             border.width: 1
-            border.color: Commons.Color.border
+            border.color: Commons.Style.normalBorderColor
             Text {
               anchors.centerIn: parent
               text: "Refresh"
               color: Commons.Color.foreground
-              font.family: Commons.Theme.fontFamily
-              font.pixelSize: Commons.Theme.fontSize - 2
+              font.family: Commons.Style.fontFamily
+              font.pixelSize: Commons.Style.fontBaseSize - 2
             }
             MouseArea {
               anchors.fill: parent
@@ -259,18 +259,18 @@ BarWidget {
           Layout.fillWidth: true
           implicitHeight: fbText.implicitHeight + 12
           radius: 6
-          color: Commons.Color.surfaceVariant
+          color: Commons.Color.popups.background
           border.width: 1
-          border.color: root.feedbackIsError ? Commons.Color.error : Commons.Color.success
+          border.color: root.feedbackIsError ? Commons.Color.urgent : Commons.Color.accent
 
           Text {
             id: fbText
             anchors.fill: parent
             anchors.margins: 6
             text: root.feedbackText
-            color: root.feedbackIsError ? Commons.Color.error : Commons.Color.success
-            font.family: Commons.Theme.fontFamily
-            font.pixelSize: Commons.Theme.fontSize - 2
+            color: root.feedbackIsError ? Commons.Color.urgent : Commons.Color.accent
+            font.family: Commons.Style.fontFamily
+            font.pixelSize: Commons.Style.fontBaseSize - 2
             wrapMode: Text.WordWrap
           }
         }
@@ -279,8 +279,8 @@ BarWidget {
           visible: root.editingUuid.length > 0
           Layout.fillWidth: true
           implicitHeight: editCol.implicitHeight + 16
-          radius: Commons.Theme.radius - 2
-          color: Commons.Color.surfaceVariant
+          radius: Commons.Style.cornerRadius - 2
+          color: Commons.Color.popups.background
           border.width: 1
           border.color: Commons.Color.accent
 
@@ -293,8 +293,8 @@ BarWidget {
             Text {
               text: "Edit password for: " + root.editingName
               color: Commons.Color.foreground
-              font.family: Commons.Theme.fontFamily
-              font.pixelSize: Commons.Theme.fontSize - 1
+              font.family: Commons.Style.fontFamily
+              font.pixelSize: Commons.Style.fontBaseSize - 1
               font.bold: true
               elide: Text.ElideRight
               Layout.fillWidth: true
@@ -304,9 +304,9 @@ BarWidget {
               Layout.fillWidth: true
               implicitHeight: 32
               radius: 6
-              color: Commons.Color.surface
+              color: Commons.Color.popups.background
               border.width: 1
-              border.color: Commons.Color.border
+              border.color: Commons.Style.normalBorderColor
 
               TextInput {
                 id: passwordInput
@@ -315,8 +315,8 @@ BarWidget {
                 anchors.rightMargin: 8
                 verticalAlignment: TextInput.AlignVCenter
                 color: Commons.Color.foreground
-                font.family: Commons.Theme.fontFamily
-                font.pixelSize: Commons.Theme.fontSize - 1
+                font.family: Commons.Style.fontFamily
+                font.pixelSize: Commons.Style.fontBaseSize - 1
                 echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
                 onAccepted: root.submitPassword()
               }
@@ -330,15 +330,15 @@ BarWidget {
                 implicitWidth: 68
                 implicitHeight: 26
                 radius: 5
-                color: Commons.Color.surface
+                color: Commons.Color.popups.background
                 border.width: 1
-                border.color: Commons.Color.border
+                border.color: Commons.Style.normalBorderColor
                 Text {
                   anchors.centerIn: parent
                   text: root.showPassword ? "Hide" : "Show"
                   color: Commons.Color.muted
-                  font.family: Commons.Theme.fontFamily
-                  font.pixelSize: Commons.Theme.fontSize - 2
+                  font.family: Commons.Style.fontFamily
+                  font.pixelSize: Commons.Style.fontBaseSize - 2
                 }
                 MouseArea {
                   anchors.fill: parent
@@ -351,15 +351,15 @@ BarWidget {
                 Layout.fillWidth: true
                 implicitHeight: 26
                 radius: 5
-                color: Commons.Color.surface
+                color: Commons.Color.popups.background
                 border.width: 1
-                border.color: root.reconnectAfterSave ? Commons.Color.accent : Commons.Color.border
+                border.color: root.reconnectAfterSave ? Commons.Color.accent : Commons.Style.normalBorderColor
                 Text {
                   anchors.centerIn: parent
                   text: "Reconnect after save: " + (root.reconnectAfterSave ? "On" : "Off")
                   color: Commons.Color.foreground
-                  font.family: Commons.Theme.fontFamily
-                  font.pixelSize: Commons.Theme.fontSize - 2
+                  font.family: Commons.Style.fontFamily
+                  font.pixelSize: Commons.Style.fontBaseSize - 2
                 }
                 MouseArea {
                   anchors.fill: parent
@@ -377,13 +377,13 @@ BarWidget {
                 Layout.fillWidth: true
                 implicitHeight: 30
                 radius: 6
-                color: root.busy ? Commons.Color.surface : Commons.Color.accent
+                color: root.busy ? Commons.Color.popups.background : Commons.Color.accent
                 Text {
                   anchors.centerIn: parent
                   text: root.busy ? "Saving..." : "Save Password"
-                  color: root.busy ? Commons.Color.muted : Commons.Color.surface
-                  font.family: Commons.Theme.fontFamily
-                  font.pixelSize: Commons.Theme.fontSize - 1
+                  color: root.busy ? Commons.Color.muted : Commons.Color.popups.background
+                  font.family: Commons.Style.fontFamily
+                  font.pixelSize: Commons.Style.fontBaseSize - 1
                   font.bold: true
                 }
                 MouseArea {
@@ -398,15 +398,15 @@ BarWidget {
                 implicitWidth: 74
                 implicitHeight: 30
                 radius: 6
-                color: Commons.Color.surface
+                color: Commons.Color.popups.background
                 border.width: 1
-                border.color: Commons.Color.border
+                border.color: Commons.Style.normalBorderColor
                 Text {
                   anchors.centerIn: parent
                   text: "Cancel"
                   color: Commons.Color.foreground
-                  font.family: Commons.Theme.fontFamily
-                  font.pixelSize: Commons.Theme.fontSize - 1
+                  font.family: Commons.Style.fontFamily
+                  font.pixelSize: Commons.Style.fontBaseSize - 1
                 }
                 MouseArea {
                   anchors.fill: parent
@@ -421,8 +421,8 @@ BarWidget {
         Rectangle {
           Layout.fillWidth: true
           implicitHeight: Math.max(60, Math.min(240, listCol.implicitHeight + 14))
-          radius: Commons.Theme.radius - 2
-          color: Commons.Color.surfaceVariant
+          radius: Commons.Style.cornerRadius - 2
+          color: Commons.Color.popups.background
           clip: true
 
           ColumnLayout {
@@ -437,8 +437,8 @@ BarWidget {
               visible: root.profilesList.length === 0
               text: root.hasError ? "NetworkManager (nmcli) unavailable." : "No saved Wi-Fi profiles found."
               color: Commons.Color.muted
-              font.family: Commons.Theme.fontFamily
-              font.pixelSize: Commons.Theme.fontSize - 2
+              font.family: Commons.Style.fontFamily
+              font.pixelSize: Commons.Style.fontBaseSize - 2
             }
 
             Repeater {
@@ -453,14 +453,14 @@ BarWidget {
                   width: 8
                   height: 8
                   radius: 4
-                  color: modelData.active ? Commons.Color.success : Commons.Color.muted
+                  color: modelData.active ? Commons.Color.accent : Commons.Color.muted
                 }
 
                 Text {
                   text: modelData.name
                   color: Commons.Color.foreground
-                  font.family: Commons.Theme.fontFamily
-                  font.pixelSize: Commons.Theme.fontSize - 1
+                  font.family: Commons.Style.fontFamily
+                  font.pixelSize: Commons.Style.fontBaseSize - 1
                   font.bold: modelData.active
                   elide: Text.ElideRight
                   Layout.fillWidth: true
@@ -470,15 +470,15 @@ BarWidget {
                   implicitWidth: 94
                   implicitHeight: 24
                   radius: 5
-                  color: Commons.Color.surface
+                  color: Commons.Color.popups.background
                   border.width: 1
-                  border.color: Commons.Color.border
+                  border.color: Commons.Style.normalBorderColor
                   Text {
                     anchors.centerIn: parent
                     text: "Edit Password"
                     color: Commons.Color.accent
-                    font.family: Commons.Theme.fontFamily
-                    font.pixelSize: Commons.Theme.fontSize - 2
+                    font.family: Commons.Style.fontFamily
+                    font.pixelSize: Commons.Style.fontBaseSize - 2
                     font.bold: true
                   }
                   MouseArea {
@@ -493,15 +493,15 @@ BarWidget {
                   implicitWidth: 64
                   implicitHeight: 24
                   radius: 5
-                  color: Commons.Color.surface
+                  color: Commons.Color.popups.background
                   border.width: 1
-                  border.color: Commons.Color.border
+                  border.color: Commons.Style.normalBorderColor
                   Text {
                     anchors.centerIn: parent
                     text: "Connect"
                     color: Commons.Color.foreground
-                    font.family: Commons.Theme.fontFamily
-                    font.pixelSize: Commons.Theme.fontSize - 2
+                    font.family: Commons.Style.fontFamily
+                    font.pixelSize: Commons.Style.fontBaseSize - 2
                   }
                   MouseArea {
                     anchors.fill: parent
