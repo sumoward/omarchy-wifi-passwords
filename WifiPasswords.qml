@@ -9,6 +9,19 @@ BarWidget {
   id: root
   moduleName: "sumoward.wifi-passwords"
 
+  // Financial Times-inspired panel palette: salmon paper, ink text,
+  // claret and teal accents, clean rules, Georgia display headings.
+  // The bar widget itself stays with the Omarchy theme; theme status
+  // colours are kept only for urgent semantics (error feedback).
+  readonly property color ftPaper: "#fff1e5"
+  readonly property color ftCard: "#fff7ef"
+  readonly property color ftInk: "#33302e"
+  readonly property color ftMuted: "#66605c"
+  readonly property color ftClaret: "#990f3d"
+  readonly property color ftTeal: "#0d7680"
+  readonly property color ftRule: "#ccc1b7"
+  readonly property string ftSerif: "Georgia"
+
   readonly property string program: decodeURIComponent(Qt.resolvedUrl("omarchy-wifi-passwords").toString().replace(/^file:\/\//, ""))
 
   property var statusData: null
@@ -203,15 +216,15 @@ BarWidget {
     anchor.edges: Edges.Bottom
     anchor.gravity: Edges.Bottom
     implicitWidth: 400
-    implicitHeight: Math.min(540, panelContent.implicitHeight + 28)
+    implicitHeight: Math.min(564, panelContent.implicitHeight + 28)
     color: "transparent"
 
     Rectangle {
       anchors.fill: parent
-      radius: Commons.Style.cornerRadius
-      color: Commons.Color.popups.background
+      radius: Math.min(Commons.Style.cornerRadius || 2, 3)
+      color: root.ftPaper
       border.width: 1
-      border.color: Commons.Style.normalBorderColor
+      border.color: root.ftRule
 
       ColumnLayout {
         id: panelContent
@@ -219,15 +232,21 @@ BarWidget {
         anchors.margins: 14
         spacing: 10
 
+        Rectangle {
+          Layout.fillWidth: true
+          height: 3
+          color: root.ftClaret
+        }
+
         RowLayout {
           Layout.fillWidth: true
           spacing: 8
 
           Text {
             text: "Saved Wi-Fi Passwords"
-            color: Commons.Color.foreground
-            font.family: Commons.Style.fontFamily
-            font.pixelSize: Commons.Style.fontBaseSize + 2
+            color: root.ftInk
+            font.family: root.ftSerif
+            font.pixelSize: Commons.Style.fontBaseSize + 4
             font.bold: true
             Layout.fillWidth: true
           }
@@ -235,16 +254,17 @@ BarWidget {
           Rectangle {
             implicitWidth: 68
             implicitHeight: 26
-            radius: 6
-            color: Commons.Color.popups.background
+            radius: 2
+            color: root.ftCard
             border.width: 1
-            border.color: Commons.Style.normalBorderColor
+            border.color: root.ftRule
             Text {
               anchors.centerIn: parent
               text: "Refresh"
-              color: Commons.Color.foreground
+              color: root.ftTeal
               font.family: Commons.Style.fontFamily
               font.pixelSize: Commons.Style.fontBaseSize - 2
+              font.bold: true
             }
             MouseArea {
               anchors.fill: parent
@@ -255,20 +275,26 @@ BarWidget {
         }
 
         Rectangle {
+          Layout.fillWidth: true
+          height: 1
+          color: root.ftRule
+        }
+
+        Rectangle {
           visible: root.feedbackText.length > 0
           Layout.fillWidth: true
           implicitHeight: fbText.implicitHeight + 12
-          radius: 6
-          color: Commons.Color.popups.background
+          radius: 2
+          color: root.ftCard
           border.width: 1
-          border.color: root.feedbackIsError ? Commons.Color.urgent : Commons.Color.accent
+          border.color: root.feedbackIsError ? Commons.Color.urgent : root.ftTeal
 
           Text {
             id: fbText
             anchors.fill: parent
             anchors.margins: 6
             text: root.feedbackText
-            color: root.feedbackIsError ? Commons.Color.urgent : Commons.Color.accent
+            color: root.feedbackIsError ? root.ftClaret : root.ftTeal
             font.family: Commons.Style.fontFamily
             font.pixelSize: Commons.Style.fontBaseSize - 2
             wrapMode: Text.WordWrap
@@ -279,10 +305,10 @@ BarWidget {
           visible: root.editingUuid.length > 0
           Layout.fillWidth: true
           implicitHeight: editCol.implicitHeight + 16
-          radius: Commons.Style.cornerRadius - 2
-          color: Commons.Color.popups.background
+          radius: 2
+          color: root.ftCard
           border.width: 1
-          border.color: Commons.Color.accent
+          border.color: root.ftTeal
 
           ColumnLayout {
             id: editCol
@@ -292,9 +318,9 @@ BarWidget {
 
             Text {
               text: "Edit password for: " + root.editingName
-              color: Commons.Color.foreground
-              font.family: Commons.Style.fontFamily
-              font.pixelSize: Commons.Style.fontBaseSize - 1
+              color: root.ftInk
+              font.family: root.ftSerif
+              font.pixelSize: Commons.Style.fontBaseSize
               font.bold: true
               elide: Text.ElideRight
               Layout.fillWidth: true
@@ -303,10 +329,10 @@ BarWidget {
             Rectangle {
               Layout.fillWidth: true
               implicitHeight: 32
-              radius: 6
-              color: Commons.Color.popups.background
+              radius: 2
+              color: root.ftPaper
               border.width: 1
-              border.color: Commons.Style.normalBorderColor
+              border.color: root.ftRule
 
               TextInput {
                 id: passwordInput
@@ -314,7 +340,9 @@ BarWidget {
                 anchors.leftMargin: 8
                 anchors.rightMargin: 8
                 verticalAlignment: TextInput.AlignVCenter
-                color: Commons.Color.foreground
+                color: root.ftInk
+                selectionColor: root.ftTeal
+                selectedTextColor: root.ftPaper
                 font.family: Commons.Style.fontFamily
                 font.pixelSize: Commons.Style.fontBaseSize - 1
                 echoMode: root.showPassword ? TextInput.Normal : TextInput.Password
@@ -329,14 +357,14 @@ BarWidget {
               Rectangle {
                 implicitWidth: 68
                 implicitHeight: 26
-                radius: 5
-                color: Commons.Color.popups.background
+                radius: 2
+                color: root.ftPaper
                 border.width: 1
-                border.color: Commons.Style.normalBorderColor
+                border.color: root.ftRule
                 Text {
                   anchors.centerIn: parent
                   text: root.showPassword ? "Hide" : "Show"
-                  color: Commons.Color.muted
+                  color: root.ftMuted
                   font.family: Commons.Style.fontFamily
                   font.pixelSize: Commons.Style.fontBaseSize - 2
                 }
@@ -350,14 +378,14 @@ BarWidget {
               Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 26
-                radius: 5
-                color: Commons.Color.popups.background
+                radius: 2
+                color: root.reconnectAfterSave ? root.ftTeal : root.ftPaper
                 border.width: 1
-                border.color: root.reconnectAfterSave ? Commons.Color.accent : Commons.Style.normalBorderColor
+                border.color: root.reconnectAfterSave ? root.ftTeal : root.ftRule
                 Text {
                   anchors.centerIn: parent
                   text: "Reconnect after save: " + (root.reconnectAfterSave ? "On" : "Off")
-                  color: Commons.Color.foreground
+                  color: root.reconnectAfterSave ? root.ftPaper : root.ftInk
                   font.family: Commons.Style.fontFamily
                   font.pixelSize: Commons.Style.fontBaseSize - 2
                 }
@@ -376,12 +404,14 @@ BarWidget {
               Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: 30
-                radius: 6
-                color: root.busy ? Commons.Color.popups.background : Commons.Color.accent
+                radius: 2
+                color: root.busy ? root.ftCard : root.ftClaret
+                border.width: 1
+                border.color: root.busy ? root.ftRule : root.ftClaret
                 Text {
                   anchors.centerIn: parent
                   text: root.busy ? "Saving..." : "Save Password"
-                  color: root.busy ? Commons.Color.muted : Commons.Color.popups.background
+                  color: root.busy ? root.ftMuted : root.ftPaper
                   font.family: Commons.Style.fontFamily
                   font.pixelSize: Commons.Style.fontBaseSize - 1
                   font.bold: true
@@ -397,14 +427,14 @@ BarWidget {
               Rectangle {
                 implicitWidth: 74
                 implicitHeight: 30
-                radius: 6
-                color: Commons.Color.popups.background
+                radius: 2
+                color: root.ftPaper
                 border.width: 1
-                border.color: Commons.Style.normalBorderColor
+                border.color: root.ftRule
                 Text {
                   anchors.centerIn: parent
                   text: "Cancel"
-                  color: Commons.Color.foreground
+                  color: root.ftInk
                   font.family: Commons.Style.fontFamily
                   font.pixelSize: Commons.Style.fontBaseSize - 1
                 }
@@ -421,8 +451,10 @@ BarWidget {
         Rectangle {
           Layout.fillWidth: true
           implicitHeight: Math.max(60, Math.min(240, listCol.implicitHeight + 14))
-          radius: Commons.Style.cornerRadius - 2
-          color: Commons.Color.popups.background
+          radius: 2
+          color: root.ftCard
+          border.width: 1
+          border.color: root.ftRule
           clip: true
 
           ColumnLayout {
@@ -436,7 +468,7 @@ BarWidget {
             Text {
               visible: root.profilesList.length === 0
               text: root.hasError ? "NetworkManager (nmcli) unavailable." : "No saved Wi-Fi profiles found."
-              color: Commons.Color.muted
+              color: root.hasError ? root.ftClaret : root.ftMuted
               font.family: Commons.Style.fontFamily
               font.pixelSize: Commons.Style.fontBaseSize - 2
             }
@@ -453,13 +485,15 @@ BarWidget {
                   width: 8
                   height: 8
                   radius: 4
-                  color: modelData.active ? Commons.Color.accent : Commons.Color.muted
+                  color: modelData.active ? root.ftTeal : root.ftRule
+                  border.width: 1
+                  border.color: modelData.active ? root.ftTeal : root.ftMuted
                 }
 
                 Text {
                   text: modelData.name
-                  color: Commons.Color.foreground
-                  font.family: Commons.Style.fontFamily
+                  color: root.ftInk
+                  font.family: modelData.active ? root.ftSerif : Commons.Style.fontFamily
                   font.pixelSize: Commons.Style.fontBaseSize - 1
                   font.bold: modelData.active
                   elide: Text.ElideRight
@@ -469,14 +503,14 @@ BarWidget {
                 Rectangle {
                   implicitWidth: 94
                   implicitHeight: 24
-                  radius: 5
-                  color: Commons.Color.popups.background
+                  radius: 2
+                  color: root.ftPaper
                   border.width: 1
-                  border.color: Commons.Style.normalBorderColor
+                  border.color: root.ftTeal
                   Text {
                     anchors.centerIn: parent
                     text: "Edit Password"
-                    color: Commons.Color.accent
+                    color: root.ftTeal
                     font.family: Commons.Style.fontFamily
                     font.pixelSize: Commons.Style.fontBaseSize - 2
                     font.bold: true
@@ -492,14 +526,14 @@ BarWidget {
                   visible: !modelData.active
                   implicitWidth: 64
                   implicitHeight: 24
-                  radius: 5
-                  color: Commons.Color.popups.background
+                  radius: 2
+                  color: root.ftPaper
                   border.width: 1
-                  border.color: Commons.Style.normalBorderColor
+                  border.color: root.ftRule
                   Text {
                     anchors.centerIn: parent
                     text: "Connect"
-                    color: Commons.Color.foreground
+                    color: root.ftInk
                     font.family: Commons.Style.fontFamily
                     font.pixelSize: Commons.Style.fontBaseSize - 2
                   }

@@ -4,6 +4,8 @@ Edit saved Wi-Fi passwords on known NetworkManager profiles right from the Omarc
 
 ![Preview](preview.png)
 
+> **Styling:** The popup panel uses a Financial Times-inspired look — paper `#fff1e5`, cards `#fff7ef`, ink `#33302e`, muted `#66605c`, claret `#990f3d`, teal `#0d7680`, rules `#ccc1b7`, and Georgia display headings with clean rules. The bar widget itself stays tasteful and theme-aware, and theme status colours are kept for urgent semantics. `preview.png` predates this restyle and is stale until it is recaptured on Omarchy; there is no preview-generation script in this repo.
+
 ## Why
 
 When a saved Wi-Fi profile holds an outdated or mistyped password, Omarchy's built-in network panel only lets you reconnect with the stale PSK or Forget and rejoin the SSID. This plugin gives every known Wi-Fi profile a direct **Edit Password** action (with optional instant reconnect).
@@ -60,3 +62,7 @@ make check
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+## Styling
+
+Financial Times look and feel: salmon paper (`#fff1e5`), dark ink (`#33302e`), claret (`#990f3d`) and teal (`#0d7680`) accents, clean rules and serif display headings. Status colours for warnings/errors are retained. Preview images may need recapture on Omarchy to reflect the current styling.
